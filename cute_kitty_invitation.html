@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cute Kitty Party Invitation</title>
+  <style>
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    @keyframes kittyWalk {
+      0% { transform: translateX(-100px); }
+      50% { transform: translateX(calc(100vw + 50px)) scaleX(-1); }
+      51% { transform: translateX(calc(100vw + 50px)) scaleX(1); }
+      100% { transform: translateX(-100px); }
+    }
+    
+    @keyframes petalFall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      75% { transform: rotate(-5deg); }
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffb3d9, #ffd6e8, #ffe6f0);
+      color: #5e2a3a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    .background-animations {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .walking-kitty {
+      position: absolute;
+      bottom: 10%;
+      font-size: 3rem;
+      animation: kittyWalk 15s infinite linear;
+      z-index: 1;
+    }
+    
+    .falling-petal {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: petalFall 8s infinite linear;
+    }
+    
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .invitation-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 3rem;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+      animation: floatIn 1.5s ease-out;
+      border: 5px solid #ff69b4;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .invitation-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 182, 193, 0.1) 10px,
+        rgba(255, 182, 193, 0.1) 20px
+      );
+      animation: wiggle 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .main-kitty {
+      font-size: 4rem;
+      animation: bounce 2s infinite;
+      display: inline-block;
+    }
+    
+    h1 {
+      color: #d63384;
+      font-size: 3.5rem;
+      margin: 1rem 0;
+      text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+    }
+    
+    .subtitle {
+      font-size: 1.4rem;
+      color: #8b2c5c;
+      margin-bottom: 2rem;
+    }
+    
+    .details-section {
+      background: linear-gradient(45deg, #ffe6f2, #fff0f8);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 3px dashed #ff69b4;
+      position: relative;
+    }
+    
+    .detail-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    
+    .detail-icon {
+      font-size: 2rem;
+      margin-right: 1rem;
+      animation: wiggle 2s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    
+    .theme-section {
+      background: linear-gradient(45deg, #e6f3ff, #f0f8ff);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 3px solid #87ceeb;
+      text-align: center;
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .social-icon {
+      font-size: 2.5rem;
+      animation: bounce 2s infinite;
+      animation-delay: var(--delay, 0s);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: scale(1.2);
+    }
+    
+    .poem-section {
+      background: linear-gradient(45deg, #fff5ee, #ffeee6);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 3px solid #ffa500;
+      text-align: center;
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+    
+    .footer-kitties {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 2rem;
+    }
+    
+    .footer-kitty {
+      display: inline-block;
+      margin: 0 0.5rem;
+      animation: bounce 2s infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    
+    .cute-border {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 1.5rem;
+      animation: wiggle 3s ease-in-out infinite;
+    }
+    
+    @media (max-width: 768px) {
+      .invitation-card {
+        padding: 2rem;
+        margin: 10px;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .main-kitty {
+        font-size: 3rem;
+      }
+      
+      .detail-item {
+        font-size: 1rem;
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .detail-icon {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-animations">
+    <div class="walking-kitty">🐱</div>
+    
+    <!-- Falling petals -->
+    <div class="falling-petal" style="left: 10%; animation-delay: 0s;">🌸</div>
+    <div class="falling-petal" style="left: 25%; animation-delay: 2s;">🌺</div>
+    <div class="falling-petal" style="left: 40%; animation-delay: 4s;">🌼</div>
+    <div class="falling-petal" style="left: 55%; animation-delay: 1s;">🌻</div>
+    <div class="falling-petal" style="left: 70%; animation-delay: 3s;">🌹</div>
+    <div class="falling-petal" style="left: 85%; animation-delay: 5s;">🌷</div>
+  </div>
+  
+  <div class="container">
+    <div class="invitation-card">
+      <div class="cute-border">🌸</div>
+      <div class="cute-border" style="top: 10px; left: 10px;">🌸</div>
+      <div class="cute-border" style="bottom: 10px; right: 10px;">🌸</div>
+      <div class="cute-border" style="bottom: 10px; left: 10px;">🌸</div>
+      
+      <div class="header">
+        <div class="main-kitty">🐱</div>
+        <h1>You're Invited!</h1>
+        <p class="subtitle">🌸 Join us for a purr-fectly adorable celebration! 🌸</p>
+      </div>
+      
+      <div class="details-section">
+        <div class="detail-item">
+          <span class="detail-icon" style="--delay: 0s;">📅</span>
+          <span>Date: 3rd September 2025</span>
+        </div>
+        
+        <div class="detail-item">
+          <span class="detail-icon" style="--delay: 0.5s;">⏰</span>
+          <span>Time: Come whenever you're ready to party!</span>
+        </div>
+        
+        <div class="detail-item">
+          <span class="detail-icon" style="--delay: 1s;">📍</span>
+          <span>Address: G-77 Sant Nagar Extension, Gurudwara Lane,<br />Near Tilak Nagar - 110018</span>
+        </div>
+      </div>
+      
+      <div class="theme-section">
+        <h2 style="color: #4682b4; margin-top: 0;">🎭 Theme: Social Media Icons! 🎭</h2>
+        <p>Dress up as your favorite social media platform or trend!</p>
+        
+        <div class="social-icons">
+          <span class="social-icon" style="--delay: 0s;">📱</span>
+          <span class="social-icon" style="--delay: 0.2s;">📸</span>
+          <span class="social-icon" style="--delay: 0.4s;">🎵</span>
+          <span class="social-icon" style="--delay: 0.6s;">💬</span>
+          <span class="social-icon" style="--delay: 0.8s;">🎬</span>
+          <span class="social-icon" style="--delay: 1s;">👍</span>
+        </div>
+      </div>
+      
+      <div class="poem-section">
+        <h3 style="color: #ff8c00; margin-top: 0;">🎵 Our Party Song 🎵</h3>
+        <p>
+          Come dressed as reels or trending tweets,<br />
+          Or maybe Insta's aesthetic sweets 🍭<br />
+          Threads, Snaps, or YouTube flair,<br />
+          Let social media rule the air!<br /><br />
+          With kitties cute and flowers bright,<br />
+          We'll purr and play into the night! 🌸✨<br />
+          Meow-velous friends, both far and near,<br />
+          This pawty will be oh-so-dear! 🐾💕
+        </p>
+      </div>
+      
+      <div class="footer-kitties">
+        <span>We can't wait to see your a-meow-zing looks!</span>
+        <br /><br />
+        <div>
+          <span class="footer-kitty" style="--delay: 0s;">🐱</span>
+          <span class="footer-kitty" style="--delay: 0.3s;">😸</span>
+          <span class="footer-kitty" style="--delay: 0.6s;">😻</span>
+          <span class="footer-kitty" style="--delay: 0.9s;">🙀</span>
+          <span class="footer-kitty" style="--delay: 1.2s;">😹</span>
+        </div>
+        <p style="margin-top: 1rem; font-size: 1rem; color: #8b2c5c;">
+          RSVP: Let us know if you can make it! 💌
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Add more falling petals dynamically
+    function createFallingPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'falling-petal';
+      petal.innerHTML = ['🌸', '🌺', '🌼', '🌻', '🌹', '🌷'][Math.floor(Math.random() * 6)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDelay = Math.random() * 2 + 's';
+      petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      
+      document.querySelector('.background-animations').appendChild(petal);
+      
+      setTimeout(() => {
+        petal.remove();
+      }, 8000);
+    }
+    
+    // Create falling petals every 2 seconds
+    setInterval(createFallingPetal, 2000);
+    
+    // Add click interactions to social icons
+    document.querySelectorAll('.social-icon').forEach(icon => {
+      icon.addEventListener('click', function() {
+        this.style.animation = 'bounce 0.5s ease';
+        setTimeout(() => {
+          this.style.animation = 'bounce 2s infinite';
+        }, 500);
+      });
+    });
+    
+    // Add cute sound effects when clicking kitties (using Web Audio API)
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playMeowSound() {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.3);
+      
+      gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.3);
+    }
+    
+    // Add click events to kitties
+    document.querySelectorAll('.main-kitty, .footer-kitty, .walking-kitty').forEach(kitty => {
+      kitty.addEventListener('click', function() {
+        try {
+          playMeowSound();
+        } catch (e) {
+          console.log('Audio not supported');
+        }
+        this.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 200);
+      });
+    });
+    
+    // Make kitties interactive
+    document.querySelector('.main-kitty').style.cursor = 'pointer';
+    document.querySelectorAll('.footer-kitty').forEach(kitty => {
+      kitty.style.cursor = 'pointer';
+    });
+    document.querySelector('.walking-kitty').style.cursor = 'pointer';
+  </script>
+</body>
+</html>
